@@ -1,0 +1,17 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["semiring-provenance-prefs"],
+  "steps": [
+    {"name": "pick a 6-vertex graph", "actions": [{"select": ["#graph", "n6-s106000"]}], "expect": [{"text": ["#f-raw", "^[0-9]+$"]}, {"text": ["#verdict", "quotient|Kept"]}]},
+    {"name": "switch to one pair per fact", "actions": [{"click": "[data-scheme=fact]"}], "expect": [{"text": ["#verdict", "one token pair per fact"]}]},
+    {"name": "switch back to shared tokens", "actions": [{"click": "[data-scheme=source]"}], "expect": [{"text": ["#verdict", "quotient|complement"]}]},
+    {"name": "open methods", "actions": [{"click": "summary"}], "expect": [{"visible": "details[open] p"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "colorSchemes": ["light", "dark"],
+  "minTabStops": 6
+}

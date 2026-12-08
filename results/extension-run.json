@@ -1,0 +1,15 @@
+{
+ "ran": true,
+ "command": "cd ../../toolkit && python3 -m prt heavy -- bash -c 'cd . && PYTHONPATH=../../toolkit python3 -c <inline driver: prt.integrity.run_with_receipt([environment/.venv/bin/python, scripts/run_experiment.py]) then run_with_receipt([environment/.venv/bin/python, scripts/analyze.py]), PYTHONPATH=../../toolkit, receipts in results/receipts/>'",
+ "started": "2026-12-06T02:16:16+0530",
+ "finished": "2026-12-06T02:16:25+0530",
+ "exit_code": 0,
+ "outputs": [
+  "results/experiment/rows.json",
+  "results/experiment/analysis.json",
+  "results/experiment/progress.jsonl",
+  "results/receipts/run_experiment.json.gz",
+  "results/receipts/analyze.json.gz"
+ ],
+ "receipts": 2
+}

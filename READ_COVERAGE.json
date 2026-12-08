@@ -1,0 +1,63 @@
+{
+ "paper": {
+  "title": "Provenance Analysis and Semiring Semantics for First-Order Logic",
+  "version": "arXiv 2412.07986v1",
+  "url": "https://arxiv.org/abs/2412.07986v1",
+  "pdf_sha256": "ab022c950745683036b3cf7b41e17a18cadf3a565c68e0663e4c5614b6d2c68a"
+ },
+ "depth": "express",
+ "sections_read": [
+  "Abstract",
+  "1 Introduction",
+  "2 Commutative semirings",
+  "3.1 Semiring interpretations",
+  "4 A Provenance Semiring for First-Order Logic (intro)",
+  "4.1 Dual-Indeterminate Polynomials",
+  "4.2 Provenance Tracking: An Example and a Characterization",
+  "4.3 The size of provenance",
+  "4.4 Explanations Obtained from Provenance",
+  "4.5 From Provenance to Confidence",
+  "4.6 Detailed Provenance Analysis: Top-Secret Proofs"
+ ],
+ "pages_total": 35,
+ "pages_read": 9,
+ "pages_skimmed": 26,
+ "pages_read_list": [
+  1,
+  2,
+  3,
+  4,
+  9,
+  10,
+  11,
+  12,
+  13
+ ],
+ "figures_total": 6,
+ "figures_inspected": [
+  {
+   "figure": "Fig. 1: The model G (page 10)",
+   "how": "TikZ source in provenanceFO.tex read for edge labels p, q, t and dashed absent edges r-bar, s-bar"
+  }
+ ],
+ "code": {
+  "repo": "none released",
+  "commit": "",
+  "license": "",
+  "files_read": []
+ },
+ "excluded": [
+  {
+   "path": "Sections 3.2 to 3.5, 5 to 9",
+   "reason": "express depth: skimmed only; reverse analysis, repairs, monus semirings and later developments are outside the reproduced result"
+  },
+  {
+   "path": "Figures 2 to 6",
+   "reason": "belong to skimmed sections (reverse analysis, confidence maximization, model update, missing answers, integrity constraints)"
+  }
+ ],
+ "open_questions": [
+  "Proposition 12 gives the parenthesized-expression size bound only asymptotically (polynomial in |A|, exponential in |phi|); the size measure (node count or symbol count) is not fixed in the text, so a reproduction must state its own measure.",
+  "The coefficient variant in Section 4.2 is shown only as partial terms (4p^2, 2 p-bar q-bar, p-bar^3); the full expansion is not printed, so only those terms can be checked against the paper."
+ ]
+}

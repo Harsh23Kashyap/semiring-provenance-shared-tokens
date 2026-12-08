@@ -1,0 +1,252 @@
+{
+ "fig1": {
+  "monomials": 6,
+  "match": true
+ },
+ "variant": {
+  "with_quotient": {
+   "4p^2": 4,
+   "2p~q~": 2,
+   "p~^3": 1,
+   "monomials": 8,
+   "coeff_sum": 15
+  },
+  "without_quotient": {
+   "4p^2": 4,
+   "2p~q~": 2,
+   "p~^3": 1,
+   "monomials": 15,
+   "coeff_sum": 32
+  }
+ },
+ "explanations": [
+  "pr~",
+  "pt"
+ ],
+ "viterbi": 0.54,
+ "access": {
+  "phi": "P",
+  "p r~": "T"
+ },
+ "tautology": [
+  {
+   "n": 1,
+   "monomials": 2,
+   "expr_nodes": 3
+  },
+  {
+   "n": 2,
+   "monomials": 4,
+   "expr_nodes": 7
+  },
+  {
+   "n": 3,
+   "monomials": 8,
+   "expr_nodes": 11
+  },
+  {
+   "n": 4,
+   "monomials": 16,
+   "expr_nodes": 15
+  },
+  {
+   "n": 5,
+   "monomials": 32,
+   "expr_nodes": 19
+  },
+  {
+   "n": 6,
+   "monomials": 64,
+   "expr_nodes": 23
+  },
+  {
+   "n": 7,
+   "monomials": 128,
+   "expr_nodes": 27
+  },
+  {
+   "n": 8,
+   "monomials": 256,
+   "expr_nodes": 31
+  },
+  {
+   "n": 9,
+   "monomials": 512,
+   "expr_nodes": 35
+  },
+  {
+   "n": 10,
+   "monomials": 1024,
+   "expr_nodes": 39
+  },
+  {
+   "n": 11,
+   "monomials": 2048,
+   "expr_nodes": 43
+  },
+  {
+   "n": 12,
+   "monomials": 4096,
+   "expr_nodes": 47
+  },
+  {
+   "n": 13,
+   "monomials": 8192,
+   "expr_nodes": 51
+  },
+  {
+   "n": 14,
+   "monomials": 16384,
+   "expr_nodes": 55
+  },
+  {
+   "n": 15,
+   "monomials": 32768,
+   "expr_nodes": 59
+  },
+  {
+   "n": 16,
+   "monomials": 65536,
+   "expr_nodes": 63
+  }
+ ],
+ "existential": [
+  {
+   "n": 2,
+   "seed": 1200,
+   "monomials": 0,
+   "bound": 2
+  },
+  {
+   "n": 2,
+   "seed": 1201,
+   "monomials": 0,
+   "bound": 2
+  },
+  {
+   "n": 2,
+   "seed": 1202,
+   "monomials": 0,
+   "bound": 2
+  },
+  {
+   "n": 3,
+   "seed": 1300,
+   "monomials": 1,
+   "bound": 6
+  },
+  {
+   "n": 3,
+   "seed": 1301,
+   "monomials": 2,
+   "bound": 6
+  },
+  {
+   "n": 3,
+   "seed": 1302,
+   "monomials": 1,
+   "bound": 6
+  },
+  {
+   "n": 4,
+   "seed": 1400,
+   "monomials": 4,
+   "bound": 12
+  },
+  {
+   "n": 4,
+   "seed": 1401,
+   "monomials": 3,
+   "bound": 12
+  },
+  {
+   "n": 4,
+   "seed": 1402,
+   "monomials": 5,
+   "bound": 12
+  },
+  {
+   "n": 5,
+   "seed": 1500,
+   "monomials": 3,
+   "bound": 20
+  },
+  {
+   "n": 5,
+   "seed": 1501,
+   "monomials": 6,
+   "bound": 20
+  },
+  {
+   "n": 5,
+   "seed": 1502,
+   "monomials": 5,
+   "bound": 20
+  },
+  {
+   "n": 6,
+   "seed": 1600,
+   "monomials": 8,
+   "bound": 30
+  },
+  {
+   "n": 6,
+   "seed": 1601,
+   "monomials": 5,
+   "bound": 30
+  },
+  {
+   "n": 6,
+   "seed": 1602,
+   "monomials": 8,
+   "bound": 30
+  },
+  {
+   "n": 7,
+   "seed": 1700,
+   "monomials": 11,
+   "bound": 42
+  },
+  {
+   "n": 7,
+   "seed": 1701,
+   "monomials": 8,
+   "bound": 42
+  },
+  {
+   "n": 7,
+   "seed": 1702,
+   "monomials": 11,
+   "bound": 42
+  },
+  {
+   "n": 8,
+   "seed": 1800,
+   "monomials": 12,
+   "bound": 56
+  },
+  {
+   "n": 8,
+   "seed": 1801,
+   "monomials": 14,
+   "bound": 56
+  },
+  {
+   "n": 8,
+   "seed": 1802,
+   "monomials": 15,
+   "bound": 56
+  }
+ ],
+ "checks": {
+  "fig1_exact": true,
+  "variant_terms_with_quotient": true,
+  "variant_terms_without_quotient": true,
+  "explanations": true,
+  "viterbi": true,
+  "access": true,
+  "tautology_2^n": true,
+  "tautology_linear": true,
+  "existential_bound": true
+ }
+}

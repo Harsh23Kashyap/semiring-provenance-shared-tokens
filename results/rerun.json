@@ -1,0 +1,38 @@
+{
+ "label": "clean rerun",
+ "environment": "same locked environment (environment/.venv, CPython 3.13.14, environment/uv.lock), no new environment build; PYTHONDONTWRITEBYTECODE=1 and python -B, so no bytecode written or read from the copy; sealed files copied into a fresh directory results/rerun/pkg/ with results/freeze.json, seal check passed there; 0 .pyc files under results/rerun after the run",
+ "commands": [
+  "cd ../../toolkit && python3 -m prt heavy -- bash -c \"cd ./results/rerun/pkg && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=../../toolkit ../../../environment/.venv/bin/python -B scripts/run_experiment.py && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=../../toolkit ../../../environment/.venv/bin/python -B scripts/analyze.py\""
+ ],
+ "methods_rerun": [
+  "source-shared tokens (method)",
+  "per-fact tokens (control) and mechanism check, n = 4 and 5",
+  "analysis: per-n intervals, Spearman trend, permutation p, verdict"
+ ],
+ "compared": [
+  "results/experiment/rows.json (all 203 rows, every field)",
+  "results/experiment/analysis.json (every field)",
+  "results/experiment/progress.jsonl (every field except t)"
+ ],
+ "excluded_fields": [
+  "progress.jsonl t (wall-clock timestamps)"
+ ],
+ "tolerances": {
+  "rows.json": "exact (PROTOCOL.md, Rerun tolerance)",
+  "analysis.json": "exact (PROTOCOL.md, Rerun tolerance)",
+  "progress.jsonl": "exact except t"
+ },
+ "hashes": {
+  "original": {
+   "rows.json": "7227338e07985dd090522a9e25cf06e936dda6e925a5bb8ca98c36f87942ee30",
+   "analysis.json": "3ac62e17f135336e7d9e7824aa8ebeab08cbe5c568adb0dcabbc051da65f2810"
+  },
+  "rerun": {
+   "rows.json": "7227338e07985dd090522a9e25cf06e936dda6e925a5bb8ca98c36f87942ee30",
+   "analysis.json": "3ac62e17f135336e7d9e7824aa8ebeab08cbe5c568adb0dcabbc051da65f2810"
+  }
+ },
+ "rows_compared": 203,
+ "matched": true,
+ "differences": []
+}

@@ -1,0 +1,117 @@
+{
+ "validator": "validate/validate_extension.py",
+ "inputs": {
+  "results/experiment/rows.json": "7227338e07985dd090522a9e25cf06e936dda6e925a5bb8ca98c36f87942ee30",
+  "results/experiment/analysis.json": "3ac62e17f135336e7d9e7824aa8ebeab08cbe5c568adb0dcabbc051da65f2810",
+  "results/experiment/progress.jsonl": "23a12b6eef8245fedd474e11fc8d1e64cab7c73900e138145e06fa403dc9129c"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "sealed files match results/freeze.json",
+   "ok": true,
+   "detail": "7 of 7 match"
+  },
+  {
+   "name": "rows.json matches independent recomputation of every row and count",
+   "ok": true,
+   "detail": "203 of 203 rows match"
+  },
+  {
+   "name": "kept count agrees between polynomial expansion and subset counting",
+   "ok": true,
+   "detail": "200 of 200 graphs agree"
+  },
+  {
+   "name": "exclusion count",
+   "ok": true,
+   "detail": "3 excluded of 203 drawn"
+  },
+  {
+   "name": "progress.jsonl identical to rows.json apart from timestamps",
+   "ok": true,
+   "detail": "203 progress lines, 203 rows"
+  },
+  {
+   "name": "analysis.json matches recomputation (relative tolerance 1e-12)",
+   "ok": true,
+   "detail": "n = 6 mean 0.825759, half-width 0.017183, rho 0.812244, p 0.000100, verdict supported"
+  },
+  {
+   "name": "identity: ci95 = mean +/- halfwidth for every n",
+   "ok": true,
+   "detail": "5 sizes"
+  },
+  {
+   "name": "identity: graphs per n sum to kept rows",
+   "ok": true,
+   "detail": "200 kept"
+  },
+  {
+   "name": "split: control and mechanism rows are exactly the kept rows with n <= 5",
+   "ok": true,
+   "detail": "80 rows"
+  },
+  {
+   "name": "primary endpoint meets precision floor",
+   "ok": true,
+   "detail": "half-width 0.0172"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap two rows",
+   "rejected": true
+  },
+  {
+   "name": "score change: one n = 6 removed_share + 0.01",
+   "rejected": true
+  },
+  {
+   "name": "score change: analysis n = 6 mean + 1e-6",
+   "rejected": true
+  },
+  {
+   "name": "membership change: drop one n = 6 graph",
+   "rejected": true
+  },
+  {
+   "name": "membership change: an excluded graph kept",
+   "rejected": true
+  },
+  {
+   "name": "label flip: mechanism_holds",
+   "rejected": true
+  },
+  {
+   "name": "label flip: n label 6 -> 7",
+   "rejected": true
+  },
+  {
+   "name": "label flip: verdict",
+   "rejected": true
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 0.8257589760946817,
+  "primary_ci95": [
+   0.8085760620792549,
+   0.8429418901101086
+  ],
+  "primary_halfwidth": 0.017182914015426844,
+  "spearman_rho": 0.8122437354950047,
+  "perm_p_one_sided": 9.999000099990002e-05,
+  "verdict": "supported",
+  "graphs_drawn": 203,
+  "graphs_excluded": 3,
+  "control_rows_zero": 80,
+  "mechanism_rows_holding": 80,
+  "max_source_coeff_by_n": {
+   "4": 36,
+   "5": 288,
+   "6": 1728,
+   "7": 14400,
+   "8": 129600
+  }
+ }
+}
