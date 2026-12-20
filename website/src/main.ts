@@ -92,7 +92,8 @@ function render(raw: StudyData): void {
   app.innerHTML = `
   <section class="split" aria-labelledby="q">
     <div>
-      <h1 id="q">When provenance tokens are shared by data source, does the polynomial of a first-order sentence still count its proof trees?</h1>
+      <h1 id="q">Shared provenance tokens and proof counts</h1>
+<details class="study-question"><summary>Read the full question</summary><p>When provenance tokens are shared by data source, does the polynomial of a first-order sentence still count its proof trees?</p></details>
       <p>The paper shows that, with one token pair per fact, the polynomial in N[X, X-bar] lists every model-checking proof tree once (its Proposition 11). We shared tokens by source vertex and measured what the quotient p p-bar = 0 then deletes.</p>
       <h2 class="label">Our result, source-shared tokens on 6-vertex digraphs</h2>
       <p class="lead-result">${claim(data, "C1")}</p>
