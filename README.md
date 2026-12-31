@@ -42,7 +42,7 @@ Baseline and cohort: actual local execution. Validator: separately implemented l
 
 Our code is MIT (LICENSE). The paper is CC BY-NC-ND 4.0 and is cited, not copied. See DATA_AND_LICENSES.md and THIRD_PARTY_NOTICES.md.
 
-Written with AI assistance and checked by hand. This is an independent study, not affiliated with or endorsed by the paper's authors or their institutions.
+This is an independent study, not affiliated with or endorsed by the paper's authors or their institutions.
 
 ## Running the scripts from this repository
 
