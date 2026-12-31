@@ -154,7 +154,7 @@ function render(raw: StudyData): void {
           <span id="playstate" class="meta" aria-live="polite">paused</span>
         </div>
         <div class="actions"><button id="export" type="button">Export this proof tree</button></div>
-        <p class="meta">The export carries the graph, the chosen proof tree, the data hash and the claim ids. Check it with <code>python3 website/tools/check_export.py FILE</code>, which rebuilds the graph from its seed.</p>
+        <p class="meta">The export includes the graph, the selected proof tree, the data hash and claim IDs. The repository’s checker rebuilds the graph from its seed.</p>
       </div>
       <div class="sheet">
         <span class="label">Proof tree: one witness y per vertex x</span>
