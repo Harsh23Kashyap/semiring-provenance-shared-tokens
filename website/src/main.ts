@@ -102,13 +102,13 @@ function render(raw: StudyData): void {
   <section class="split" aria-labelledby="q">
     <div>
       <h1 id="q">Shared provenance tokens and proof counts</h1>
-<details class="study-question"><summary>Read the full question</summary><p>When provenance tokens are shared by data source, does the polynomial of a first-order sentence still count its proof trees?</p></details>
-      <p>The paper shows that, with one token pair per fact, the polynomial in N[X, X-bar] lists every model-checking proof tree once (its Proposition 11). We shared tokens by source vertex and measured what the quotient p p-bar = 0 then deletes.</p>
-      <h2 class="label">Our result, source-shared tokens on 6-vertex digraphs</h2>
-      <p class="lead-result">${claim(data, "C1")}</p>
-      <h2 class="label">Control, one token pair per fact on 4- and 5-vertex digraphs</h2>
-      <p>${claim(data, "C3")}</p>
-      <div class="actions"><a href="#bench">Inspect a graph and export its proof tree</a></div>
+      <p class="lead-result">With tokens shared by source vertex, the quotient removed <strong>82.6%</strong> of proof trees on average across 40 six-vertex graphs.</p>
+      <div class="actions"><a href="#bench">Compare token schemes on a saved graph</a></div>
+      <details class="study-question">
+        <summary>See the interval and the one-token-per-fact control</summary>
+        <p>${claim(data, "C1")}</p>
+        <p>${claim(data, "C3")}</p>
+      </details>
     </div>
     <div class="sheet" role="region" aria-labelledby="ex-h">
       <h2 id="ex-h" class="label">Saved example: one proof tree of graph ${example.id.replace("n", "n = ").replace("-s", ", seed ")}</h2>
@@ -145,7 +145,7 @@ function render(raw: StudyData): void {
     <p class="meta">Each dot is one kept graph. Removed share = 1 minus kept proof trees over all proof trees.</p>
   </section>
 
-  <section id="bench" aria-labelledby="bench-h">
+  <section id="bench" tabindex="-1" aria-labelledby="bench-h">
     <h2 id="bench-h">Graph bench: pick a graph, build a proof tree, see whether the quotient deletes it</h2>
     <div class="bench">
       <div>
