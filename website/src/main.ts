@@ -101,7 +101,7 @@ function render(raw: StudyData): void {
       <p>${claim(data, "C3")}</p>
       <div class="actions"><a href="#bench">Inspect a graph and export its proof tree</a></div>
     </div>
-    <div class="sheet" aria-labelledby="ex-h">
+    <div class="sheet" role="region" aria-labelledby="ex-h">
       <h2 id="ex-h" class="label">Saved example: one proof tree of graph ${example.id.replace("n", "n = ").replace("-s", ", seed ")}</h2>
       <div id="example-tally"></div>
     </div>
