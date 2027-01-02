@@ -56,22 +56,29 @@ function claim(data: StudyData, id: string): string {
   return c ? `${esc(c.text)}<span class="claim-id">${id}</span>` : "";
 }
 
+const compactShareChart = matchMedia("(max-width: 760px)");
+
 function chart(data: Data, selected: Graph): string {
-  const W = 640, H = 300, L = 48, R = 16, T = 16, B = 40;
+  const compact = compactShareChart.matches;
+  const W = compact ? 256 : 640;
+  const L = compact ? 35 : 48, R = 16, T = 16, B = compact ? 52 : 42, H = compact ? 310 : 300;
+  const jitter = compact ? 23 : 44;
+  const intervalOffset = compact ? 14 : 34;
+  const meanHalfWidth = compact ? 4 : 8;
   const sizes = Object.keys(data.per_n).sort();
   const xs = (i: number) => L + ((i + 0.5) * (W - L - R)) / sizes.length;
   const ys = (v: number) => T + (1 - v) * (H - T - B);
-  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="chart-title chart-desc"><title id="chart-title">Removed share per graph by vertex count</title><desc id="chart-desc">One dot per kept graph, 40 per size; the thick line is the mean and the thin line its 95% interval. The selected graph is drawn darker.</desc>`;
+  let s = `<svg class="${compact ? "compact-share" : ""}" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="chart-title chart-desc"><title id="chart-title">Removed share per graph by vertex count</title><desc id="chart-desc">One dot per kept graph, 40 per size; the thick line is the mean and the thin line its 95% interval. The selected graph is drawn darker.</desc>`;
   for (const v of [0, 0.5, 1]) s += `<line class="grid" x1="${L}" x2="${W - R}" y1="${ys(v)}" y2="${ys(v)}"/><text x="${L - 8}" y="${ys(v) + 4}" text-anchor="end">${v}</text>`;
   sizes.forEach((n, i) => {
     const gs = data.graphs.filter((g) => String(g.n) === n && g.removed_share !== undefined);
     gs.forEach((g, j) => {
       const dx = ((j * 37) % 41) / 41 - 0.5;
-      s += `<circle class="dot${g.id === selected.id ? " sel" : ""}" cx="${xs(i) + dx * 44}" cy="${ys(g.removed_share!)}" r="${g.id === selected.id ? 5 : 3}"/>`;
+      s += `<circle class="dot${g.id === selected.id ? " sel" : ""}" cx="${xs(i) + dx * jitter}" cy="${ys(g.removed_share!)}" r="${g.id === selected.id ? 5 : compact ? 2 : 3}"/>`;
     });
     const p = data.per_n[n];
-    s += `<line class="ci" x1="${xs(i) + 34}" x2="${xs(i) + 34}" y1="${ys(p.ci95[0])}" y2="${ys(p.ci95[1])}"/><line class="mean" x1="${xs(i) + 26}" x2="${xs(i) + 42}" y1="${ys(p.mean)}" y2="${ys(p.mean)}"/>`;
-    s += `<text x="${xs(i)}" y="${H - B + 20}" text-anchor="middle">n = ${n}</text>`;
+    s += `<line class="ci" x1="${xs(i) + intervalOffset}" x2="${xs(i) + intervalOffset}" y1="${ys(p.ci95[0])}" y2="${ys(p.ci95[1])}"/><line class="mean" x1="${xs(i) + intervalOffset - meanHalfWidth}" x2="${xs(i) + intervalOffset + meanHalfWidth}" y1="${ys(p.mean)}" y2="${ys(p.mean)}"/>`;
+    s += `<text x="${xs(i)}" y="${H - B + 20}" text-anchor="middle">${compact ? n : `n = ${n}`}</text>`;
   });
   s += `<line class="axis" x1="${L}" x2="${L}" y1="${T}" y2="${H - B}"/><text x="${L}" y="${H - 4}">vertices in the digraph</text></svg>`;
   return s;
@@ -86,6 +93,8 @@ function render(raw: StudyData): void {
   let scheme: Scheme = prefs.scheme === "fact" ? "fact" : "source";
   let picks: number[] = [];
   const example = kept.find((g) => g.id === data.example)!;
+
+  compactShareChart.onchange = () => { app.querySelector("#chart")!.innerHTML = chart(data, current); };
 
   const options = Object.keys(data.per_n).sort().map((n) => `<optgroup label="${n} vertices">${kept.filter((g) => String(g.n) === n).map((g) => `<option value="${g.id}">n = ${g.n}, seed ${g.seed}</option>`).join("")}</optgroup>`).join("");
 

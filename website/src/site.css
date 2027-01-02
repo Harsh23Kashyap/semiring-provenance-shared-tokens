@@ -69,3 +69,6 @@ summary { cursor: pointer; display: flex; align-items: center; font-size: 1.0625
 details > div { padding: 0.5rem 0 1rem; }
 ul.plain { padding-left: 1.25rem; margin: 0 0 0.75rem; max-width: 68ch; }
 footer { border-top: 1px solid var(--line); padding-top: 1rem; padding-bottom: 2rem; margin-top: 3rem; color: var(--muted); font-size: 0.9375rem; }
+
+.chart .compact-share { max-width: 31rem; }
+.chart .compact-share text { font-size: 14px; }
