@@ -12,7 +12,7 @@
 body { background: var(--paper); color: var(--ink); font-family: var(--serif); font-size: 1.0625rem; line-height: 1.6; font-variant-numeric: tabular-nums; }
 .skip { background: var(--ink); color: var(--paper); font-family: var(--sans); }
 .masthead, main, footer { max-width: 76rem; margin: 0 auto; padding: 0 16px; }
-main { min-height: 100vh; }
+main { display: flow-root; min-height: 100vh; }
 @media (min-width: 60rem) { .masthead, main, footer { padding: 0 32px; } }
 .masthead { padding-top: 1.5rem; }
 .kicker, .label, button, select, summary, legend, label, .meta { font-family: var(--sans); }

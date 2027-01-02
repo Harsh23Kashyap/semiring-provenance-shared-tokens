@@ -101,7 +101,6 @@ function render(raw: StudyData): void {
   app.innerHTML = `
   <section class="split" aria-labelledby="q">
     <div>
-      <h1 id="q">Shared provenance tokens and proof counts</h1>
       <p class="lead-result">With tokens shared by source vertex, the quotient removed <strong>82.6%</strong> of proof trees on average across 40 six-vertex graphs.</p>
       <div class="actions"><a href="#bench">Compare token schemes on a saved graph</a></div>
       <details class="study-question">
@@ -285,6 +284,7 @@ function render(raw: StudyData): void {
 }
 
 async function start(): Promise<void> {
+  const retrying = document.activeElement?.id === "retry";
   status.hidden = false;
   status.setAttribute("aria-busy", "true");
   status.textContent = "Loading saved results";
@@ -294,6 +294,7 @@ async function start(): Promise<void> {
     render(data);
     app.hidden = false;
     app.setAttribute("data-ready", "");
+    if (retrying) document.querySelector<HTMLElement>("#q")?.focus();
     status.setAttribute("aria-busy", "false");
     status.textContent = "Saved results loaded";
     status.classList.add("meta");
